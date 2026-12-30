@@ -1,13 +1,14 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#05091c">
-<meta name="description" content="Explore cricket and tennis match analysis, sporting insights and match reports with Mystery Bhai.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b20">
 
 <title>MYSTERY BHAI | Sports Analysis</title>
+
+<meta name="description" content="Explore cricket and tennis match analysis, sporting insights and match reports with Mystery Bhai.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,50 +21,48 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
--webkit-tap-highlight-color:transparent;
 }
 
-:root{
---blue:#48a9ff;
---purple:#9875ff;
---white:#f4f5ff;
-}
-
-html,body{
-width:100%;
-height:100%;
-overflow:hidden;
+html{
+min-height:100%;
 }
 
 body{
-font-family:'Inter',sans-serif;
+min-height:100vh;
+min-height:100dvh;
+width:100%;
+font-family:'Inter',Arial,sans-serif;
+color:#fff;
+
 background:
-radial-gradient(ellipse at 50% 15%,#192a65 0%,transparent 48%),
-radial-gradient(ellipse at 10% 90%,#17104d 0%,transparent 45%),
+radial-gradient(ellipse at 50% 10%,#172c68 0%,transparent 50%),
+radial-gradient(ellipse at 5% 95%,#28145e 0%,transparent 45%),
 #05091c;
 
-color:var(--white);
 display:flex;
 justify-content:center;
 align-items:center;
-position:relative;
+
+padding:20px 12px;
+overflow-x:hidden;
 }
 
-/* MAGICAL BACKGROUND */
+/* BACKGROUND */
 
 .magic-bg{
 position:fixed;
 inset:0;
 overflow:hidden;
 pointer-events:none;
+z-index:0;
 }
 
 .orb{
 position:absolute;
-width:240px;
-height:240px;
+width:260px;
+height:260px;
 border-radius:50%;
-filter:blur(85px);
+filter:blur(90px);
 opacity:.25;
 animation:orbMove 9s ease-in-out infinite alternate;
 }
@@ -82,8 +81,8 @@ animation-delay:2s;
 }
 
 @keyframes orbMove{
-from{transform:translate(0,0) scale(1);}
-to{transform:translate(40px,30px) scale(1.25);}
+from{transform:translate(0,0);}
+to{transform:translate(45px,35px);}
 }
 
 /* PARTICLES */
@@ -92,28 +91,36 @@ to{transform:translate(40px,30px) scale(1.25);}
 position:absolute;
 width:3px;
 height:3px;
-background:#a8d8ff;
 border-radius:50%;
-box-shadow:0 0 10px #5ebaff,0 0 20px #5ebaff;
+background:#a8d8ff;
+box-shadow:0 0 12px #5ebaff;
 animation:float 6s linear infinite;
-opacity:0;
 }
 
 @keyframes float{
-0%{transform:translateY(30px);opacity:0;}
+0%{
+transform:translateY(50px);
+opacity:0;
+}
 20%{opacity:.8;}
 80%{opacity:.7;}
-100%{transform:translateY(-110px);opacity:0;}
+100%{
+transform:translateY(-130px);
+opacity:0;
+}
 }
 
-/* MAIN CARD */
+/* MAIN */
 
 .main{
-width:calc(100% - 30px);
-max-width:410px;
 position:relative;
 z-index:2;
+width:100%;
+max-width:410px;
+margin:auto;
 }
+
+/* CARD */
 
 .card{
 position:relative;
@@ -123,26 +130,28 @@ padding:25px 20px 19px;
 text-align:center;
 
 background:
-linear-gradient(155deg,
-rgba(28,48,105,.94),
-rgba(8,14,39,.97) 55%,
-rgba(23,15,65,.96));
+linear-gradient(
+155deg,
+rgba(28,48,105,.96),
+rgba(8,14,39,.98) 55%,
+rgba(23,15,65,.97)
+);
 
-border:1px solid rgba(105,164,255,.35);
+border:1px solid rgba(105,164,255,.4);
 
 box-shadow:
-0 0 35px rgba(52,117,255,.15),
+0 0 35px rgba(52,117,255,.18),
 0 15px 60px rgba(0,0,0,.5),
 inset 0 0 35px rgba(75,120,255,.07);
 }
 
-/* MAGIC BORDER */
+/* GLOW BORDER */
 
-.card::before{
+.card:before{
 content:"";
 position:absolute;
-inset:-2px;
-border-radius:26px;
+inset:0;
+border-radius:25px;
 padding:1px;
 
 background:linear-gradient(
@@ -163,6 +172,7 @@ linear-gradient(#fff 0 0);
 
 -webkit-mask-composite:xor;
 mask-composite:exclude;
+
 pointer-events:none;
 }
 
@@ -177,13 +187,17 @@ pointer-events:none;
 display:inline-flex;
 align-items:center;
 gap:7px;
+
 padding:7px 13px;
 border-radius:30px;
+
 background:rgba(76,151,255,.10);
 border:1px solid rgba(111,175,255,.23);
+
 font-size:9px;
 font-weight:700;
 letter-spacing:2px;
+
 color:#a8d3ff;
 margin-bottom:17px;
 }
@@ -205,7 +219,12 @@ margin:0 auto 14px;
 border-radius:50%;
 padding:3px;
 
-background:linear-gradient(135deg,#63baff,#9875ff,#3b66e9);
+background:linear-gradient(
+135deg,
+#63baff,
+#9875ff,
+#3b66e9
+);
 
 box-shadow:
 0 0 20px rgba(67,148,255,.5),
@@ -215,6 +234,7 @@ animation:logoFloat 3s ease-in-out infinite;
 }
 
 .logo-box img{
+display:block;
 width:100%;
 height:100%;
 object-fit:cover;
@@ -227,19 +247,24 @@ background:#101a3a;
 50%{transform:translateY(-5px);}
 }
 
-/* BRAND NAME */
+/* BRAND */
 
 .brand{
-font-family:'Cinzel',serif;
+font-family:'Cinzel',Georgia,serif;
 font-size:clamp(27px,8vw,36px);
 font-weight:800;
 letter-spacing:2px;
 
 background:linear-gradient(
-90deg,#ffffff,#91caff,#c6a9ff,#ffffff
+90deg,
+#ffffff,
+#91caff,
+#c6a9ff,
+#ffffff
 );
 
 -webkit-background-clip:text;
+background-clip:text;
 -webkit-text-fill-color:transparent;
 
 filter:drop-shadow(0 0 12px rgba(90,154,255,.4));
@@ -259,18 +284,22 @@ margin-top:7px;
 width:65%;
 height:1px;
 margin:19px auto;
+
 background:linear-gradient(
-90deg,transparent,#629dff,#a77dff,transparent
+90deg,
+transparent,
+#629dff,
+#a77dff,
+transparent
 );
 }
 
 /* DESCRIPTION */
 
 .heading{
-font-family:'Cinzel',serif;
+font-family:'Cinzel',Georgia,serif;
 font-size:17px;
 font-weight:600;
-color:#ffffff;
 margin-bottom:9px;
 }
 
@@ -282,7 +311,7 @@ max-width:290px;
 margin:auto;
 }
 
-/* SPORTS BOXES */
+/* SPORTS */
 
 .sports{
 display:flex;
@@ -322,7 +351,7 @@ color:#92a8d1;
 margin-top:4px;
 }
 
-/* FEATURE LIST */
+/* FEATURES */
 
 .features{
 display:flex;
@@ -337,6 +366,7 @@ font-size:9px;
 color:#b9caff;
 padding:7px 10px;
 border-radius:20px;
+
 border:1px solid rgba(119,151,255,.19);
 background:rgba(76,112,220,.09);
 }
@@ -344,6 +374,7 @@ background:rgba(76,112,220,.09);
 /* BUTTON */
 
 .join-btn{
+display:block;
 width:100%;
 height:53px;
 margin-top:21px;
@@ -351,12 +382,15 @@ border:none;
 border-radius:13px;
 
 background:linear-gradient(
-100deg,#2479ff,#6556ed,#a15af5
+100deg,
+#2479ff,
+#6556ed,
+#a15af5
 );
 
-color:white;
+color:#fff;
 font-size:12px;
-font-family:'Inter',sans-serif;
+font-family:'Inter',Arial,sans-serif;
 font-weight:800;
 letter-spacing:1.6px;
 
@@ -376,7 +410,7 @@ transform:scale(.97);
 box-shadow:0 0 30px rgba(100,150,255,.7);
 }
 
-.join-btn::after{
+.join-btn:after{
 content:"";
 position:absolute;
 top:0;
@@ -385,7 +419,10 @@ width:55%;
 height:100%;
 
 background:linear-gradient(
-90deg,transparent,rgba(255,255,255,.35),transparent
+90deg,
+transparent,
+rgba(255,255,255,.35),
+transparent
 );
 
 transform:skewX(-25deg);
@@ -395,11 +432,6 @@ animation:shine 3s infinite;
 @keyframes shine{
 0%{left:-100%;}
 45%,100%{left:150%;}
-}
-
-.btn-arrow{
-margin-left:8px;
-font-size:15px;
 }
 
 /* FOOTER */
@@ -415,7 +447,7 @@ margin-top:17px;
 color:#9aabed;
 }
 
-/* TOUCH MAGIC */
+/* SPARK EFFECT */
 
 .spark{
 position:fixed;
@@ -423,10 +455,15 @@ width:5px;
 height:5px;
 border-radius:50%;
 background:#b4d8ff;
-box-shadow:0 0 12px #66aaff,0 0 20px #9875ff;
+
+box-shadow:
+0 0 12px #66aaff,
+0 0 20px #9875ff;
+
 pointer-events:none;
 z-index:999;
-animation:spark 700ms ease-out forwards;
+
+animation:spark .7s ease-out forwards;
 }
 
 @keyframes spark{
@@ -440,51 +477,62 @@ opacity:0;
 }
 }
 
-/* MOBILE ONLY */
+/* SMALL SCREENS */
 
-@media(min-width:600px){
-body::after{
-content:"Please open this page on your mobile device.";
-position:fixed;
-inset:0;
-background:#070b20;
-z-index:9999;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:15px;
-color:white;
-}
+@media(max-height:650px){
+
+body{
+padding-top:10px;
+padding-bottom:10px;
 }
 
-@media(max-height:700px){
 .card{
-padding:17px 17px 13px;
+padding:15px 16px;
 }
-.logo-box{
-width:80px;
-height:80px;
+
+.top-label{
 margin-bottom:9px;
 }
-.top-label{
-margin-bottom:10px;
+
+.logo-box{
+width:75px;
+height:75px;
+margin-bottom:8px;
 }
+
 .divider{
-margin:12px auto;
+margin:10px auto;
 }
+
 .sports{
+margin-top:10px;
+}
+
+.features{
+margin-top:10px;
+}
+
+.join-btn{
+height:45px;
 margin-top:12px;
 }
-.features{
-margin-top:11px;
-}
-.join-btn{
-margin-top:14px;
-height:48px;
-}
+
 .footer{
-margin-top:11px;
+margin-top:9px;
 }
+
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce){
+
+*,*:before,*:after{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition:none!important;
+}
+
 }
 
 </style>
@@ -493,8 +541,10 @@ margin-top:11px;
 <body>
 
 <div class="magic-bg" id="magicBg">
+
 <div class="orb one"></div>
 <div class="orb two"></div>
+
 </div>
 
 <main class="main">
@@ -548,7 +598,7 @@ and insightful perspectives from the world of sports.
 </div>
 
 <button class="join-btn" id="joinBtn" type="button">
-EXPLORE COMMUNITY <span class="btn-arrow">↗</span>
+EXPLORE COMMUNITY ↗
 </button>
 
 <div class="footer">
@@ -561,7 +611,9 @@ POWERED BY <span>MYSTERY BHAI</span>
 
 <script>
 
-/* FLOATING MAGICAL PARTICLES */
+/* BACKGROUND PARTICLES */
+
+(function(){
 
 const bg=document.getElementById("magicBg");
 
@@ -571,18 +623,23 @@ const p=document.createElement("div");
 
 p.className="particle";
 
-p.style.left=Math.random()*100+"%";
-p.style.top=Math.random()*100+"%";
-p.style.animationDelay=Math.random()*6+"s";
+p.style.left=(Math.random()*100)+"%";
+p.style.top=(Math.random()*100)+"%";
+p.style.animationDelay=(Math.random()*6)+"s";
 p.style.animationDuration=(4+Math.random()*5)+"s";
 
 bg.appendChild(p);
 
 }
 
-/* TOUCH SPARK EFFECT */
+})();
 
-function createSpark(x,y){
+
+/* MAGIC CLICK SPARKS */
+
+document.addEventListener("pointerdown",function(e){
+
+if(!e.isTrusted) return;
 
 for(let i=0;i<7;i++){
 
@@ -590,69 +647,72 @@ const s=document.createElement("div");
 
 s.className="spark";
 
-s.style.left=x+"px";
-s.style.top=y+"px";
+s.style.left=e.clientX+"px";
+s.style.top=e.clientY+"px";
 
-s.style.setProperty("--x",(Math.random()-.5)*110+"px");
-s.style.setProperty("--y",(Math.random()-.5)*110+"px");
+s.style.setProperty(
+"--x",
+((Math.random()-.5)*110)+"px"
+);
+
+s.style.setProperty(
+"--y",
+((Math.random()-.5)*110)+"px"
+);
 
 document.body.appendChild(s);
 
-setTimeout(()=>s.remove(),750);
+setTimeout(function(){
+s.remove();
+},750);
 
 }
 
-}
-
-document.addEventListener("pointerdown",e=>{
-if(e.isTrusted){
-createSpark(e.clientX,e.clientY);
-}
 },{passive:true});
 
-/* BASIC CLICK QUALITY PROTECTION */
+
+/* TELEGRAM BUTTON */
 
 const joinBtn=document.getElementById("joinBtn");
 
-let clicked=false;
-let lastClick=0;
-
 const TELEGRAM_URL="https://t.me/+gudYPHsJD5VjYWVl";
+
+let clicked=false;
 
 joinBtn.addEventListener("click",function(e){
 
-// Reject synthetic JavaScript clicks
 if(!e.isTrusted) return;
 
-// Prevent rapid repeated clicks
-const now=Date.now();
+if(clicked) return;
 
-if(clicked || now-lastClick<1500) return;
-
-if(document.visibilityState!=="visible") return;
-
-// One intentional click per page load
 clicked=true;
-lastClick=now;
 
-joinBtn.innerHTML="OPENING COMMUNITY...";
+joinBtn.textContent="OPENING COMMUNITY...";
 
-window.open(TELEGRAM_URL,"_blank","noopener,noreferrer");
+/* Open Telegram */
 
-setTimeout(()=>{
-joinBtn.innerHTML='EXPLORE COMMUNITY <span class="btn-arrow">↗</span>';
-},1800);
+const newTab=window.open(
+TELEGRAM_URL,
+"_blank"
+);
 
-});
+if(!newTab){
 
-// Reset protection if browser restores page
-window.addEventListener("pageshow",()=>{
+window.location.href=TELEGRAM_URL;
+
+}
+
+setTimeout(function(){
+
+joinBtn.textContent="EXPLORE COMMUNITY ↗";
+
 clicked=false;
-lastClick=0;
+
+},2000);
+
 });
 
 </script>
 
 </body>
 </html>
-```
